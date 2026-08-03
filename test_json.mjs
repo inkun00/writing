@@ -1,1 +1,11 @@
-{"data":"Y29uc3QgYXBpS2V5ID0gJ3VwX1oyaVliWWkxZGJGOTNKTll2M3BGSm1leG14dVppJzsKY29uc3Qgc3lzID0gJ+y0iDQg6riA7JOw6riwIOq1kOyCrC4g66y47J6l6rO8IOuKkOuCjOydhCDsgrTroKTspIQg6rCQ6rCB7KCBIO2RnO2YhCjsnZjshLHslrQv7J2Y7YOc7Ja0KSA16rCcIOy2lOyynC4g66eI7YGs64uk7Jq0IOyXhuydtCDsiJzsiJggSlNPTiDrsLDsl7QoW10p66eMIOy2nOugpS4nOwpjb25zdCB1c2VyID0gYOusuOyepToi7JeE66eI6rCAIOyGjOumrOy5nOuLpCIg64qQ64KMOiLtmZTqsIAg64KcIgrqt5zsuZk6IDEu67CY65Oc7IucIOyGjOumrOuCmCDrqqjslpHsnYQg64KY7YOA64K064qUIOynp+ydgCAn7J2Y7ISx7Ja0L+ydmO2DnOyWtCjrtoDsgqwpJ+unjCDqs6Drpbwg6rKDLiDshJzsiKDslrQo7JiIOu2YuO2Gtey5mOuLpCnrgpgg6rWs7KCI7J2AIOygiOuMgOq4iOyngC4gMi7soJzsmbjri6jslrQ6W+yXhuydjF0gMy7rnLvtkoDsnbTripQg7IKs7KCE7KCB7J2Y66+466eMKH7rnLvtlbTsmpQpLgrstpzroKXtmJXsi506W3sid29yZCI6IuuLqOyWtCjsnZjshLEv7J2Y7YOc7Ja0KSIsIm1lYW5pbmciOiLrnLvtkoDsnbQiLCJzZW5zb3J5X3R5cGUiOiLsi5zqsIEv7LKt6rCBL+y0ieqwgS/tm4TqsIEv66+46rCBIn1dYDsKCmZldGNoKCdodHRwczovL2FwaS51cHN0YWdlLmFpL3YxL2NoYXQvY29tcGxldGlvbnMnLCB7CiAgbWV0aG9kOidQT1NUJywKICBoZWFkZXJzOnsnQ29udGVudC1UeXBlJzonYXBwbGljYXRpb24vanNvbicsJ0F1dGhvcml6YXRpb24nOiAnQmVhcmVyICcgKyBhcGlLZXl9LAogIGJvZHk6SlNPTi5zdHJpbmdpZnkoe21vZGVsOidzb2xhci1wcm8zJyxtZXNzYWdlczpbe3JvbGU6J3N5c3RlbScsY29udGVudDpzeXN9LHtyb2xlOid1c2VyJyxjb250ZW50OnVzZXJ9XX0pCn0pLnRoZW4ocj0+ci5qc29uKCkpLnRoZW4oZD0+Y29uc29sZS5sb2coZC5jaG9pY2VzWzBdLm1lc3NhZ2UuY29udGVudCkpLmNhdGNoKGNvbnNvbGUuZXJyb3IpOwo="}
+const apiKey = 'up_Z2iYbYi1dbF93JNYv3pFJmexmxuZi';
+const sys = '초4 글쓰기 교사. 문장과 느낌을 살려줄 감각적 표현(의성어/의태어) 5개 추천. 마크다운 없이 순수 JSON 배열([])만 출력.';
+const user = `문장:"엄마가 소리친다" 느낌:"화가 난"
+규칙: 1.반드시 소리나 모양을 나타내는 짧은 '의성어/의태어(부사)'만 고를 것. 서술어(예:호통치다)나 구절은 절대금지. 2.제외단어:[없음] 3.뜻풀이는 사전적의미만(~뜻해요).
+출력형식:[{"word":"단어(의성/의태어)","meaning":"뜻풀이","sensory_type":"시각/청각/촉각/후각/미각"}]`;
+
+fetch('https://api.upstage.ai/v1/chat/completions', {
+  method:'POST',
+  headers:{'Content-Type':'application/json','Authorization': 'Bearer ' + apiKey},
+  body:JSON.stringify({model:'solar-pro3',messages:[{role:'system',content:sys},{role:'user',content:user}]})
+}).then(r=>r.json()).then(d=>console.log(d.choices[0].message.content)).catch(console.error);

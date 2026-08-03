@@ -1,1 +1,16 @@
-{"data":"IyBSZWFjdCArIFZpdGUKClRoaXMgdGVtcGxhdGUgcHJvdmlkZXMgYSBtaW5pbWFsIHNldHVwIHRvIGdldCBSZWFjdCB3b3JraW5nIGluIFZpdGUgd2l0aCBITVIgYW5kIHNvbWUgT3hsaW50IHJ1bGVzLgoKQ3VycmVudGx5LCB0d28gb2ZmaWNpYWwgcGx1Z2lucyBhcmUgYXZhaWxhYmxlOgoKLSBbQHZpdGVqcy9wbHVnaW4tcmVhY3RdKGh0dHBzOi8vZ2l0aHViLmNvbS92aXRlanMvdml0ZS1wbHVnaW4tcmVhY3QvYmxvYi9tYWluL3BhY2thZ2VzL3BsdWdpbi1yZWFjdCkgdXNlcyBbT3hjXShodHRwczovL294Yy5ycykKLSBbQHZpdGVqcy9wbHVnaW4tcmVhY3Qtc3djXShodHRwczovL2dpdGh1Yi5jb20vdml0ZWpzL3ZpdGUtcGx1Z2luLXJlYWN0L2Jsb2IvbWFpbi9wYWNrYWdlcy9wbHVnaW4tcmVhY3Qtc3djKSB1c2VzIFtTV0NdKGh0dHBzOi8vc3djLnJzLykKCiMjIFJlYWN0IENvbXBpbGVyCgpUaGUgUmVhY3QgQ29tcGlsZXIgaXMgbm90IGVuYWJsZWQgb24gdGhpcyB0ZW1wbGF0ZSBiZWNhdXNlIG9mIGl0cyBpbXBhY3Qgb24gZGV2ICYgYnVpbGQgcGVyZm9ybWFuY2VzLiBUbyBhZGQgaXQsIHNlZSBbdGhpcyBkb2N1bWVudGF0aW9uXShodHRwczovL3JlYWN0LmRldi9sZWFybi9yZWFjdC1jb21waWxlci9pbnN0YWxsYXRpb24pLgoKIyMgRXhwYW5kaW5nIHRoZSBPeGxpbnQgY29uZmlndXJhdGlvbgoKSWYgeW91IGFyZSBkZXZlbG9waW5nIGEgcHJvZHVjdGlvbiBhcHBsaWNhdGlvbiwgd2UgcmVjb21tZW5kIHVzaW5nIFR5cGVTY3JpcHQgd2l0aCB0eXBlLWF3YXJlIGxpbnQgcnVsZXMgZW5hYmxlZC4gQ2hlY2sgb3V0IHRoZSBbVFMgdGVtcGxhdGVdKGh0dHBzOi8vZ2l0aHViLmNvbS92aXRlanMvdml0ZS90cmVlL21haW4vcGFja2FnZXMvY3JlYXRlLXZpdGUvdGVtcGxhdGUtcmVhY3QtdHMpIGZvciBpbmZvcm1hdGlvbiBvbiBob3cgdG8gaW50ZWdyYXRlIFR5cGVTY3JpcHQgYW5kIE94bGludCdzIFR5cGVTY3JpcHQgcmVsYXRlZCBydWxlcyBpbiB5b3VyIHByb2plY3QuCg=="}
+# React + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.

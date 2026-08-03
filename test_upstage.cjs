@@ -1,1 +1,25 @@
-{"data":"Y29uc3QgZmV0Y2ggPSByZXF1aXJlKCdub2RlLWZldGNoJykgfHwgZ2xvYmFsVGhpcy5mZXRjaDsKCmNvbnN0IGFwaUtleSA9ICd1cF9aMmlZYllpMWRiRjkzSk5ZdjNwRkptZXhteHVaaSc7CmNvbnN0IHN5c3RlbVByb21wdCA9IGDri7nsi6DsnYAg7LSI65Ox7ZWZ6rWQIDTtlZnrhYQg7Ja066aw7J2065Ok7J2EIOqwgOultOy5mOuKlCDri6TsoJXtlZjqs6Ag65iR65iR7ZWcIOq4gOyTsOq4sCDsp4Drj4Qg7ISg7IOd64uY7J6F64uI64ukLiDslYTsnbTrk6TsnbQg7KCB7J2AIOusuOyepeydmCDrgrTsmqnqs7wg7IOB7Zmp7J2EIOu2hOyEne2VmOyXrCwg6rCA7J6lIOyemCDslrTsmrjrpqzripQg7Im96rOgIOyYiOyBnCDqsJDqsIHsoIEg7ZGc7ZiEKOydmOyEseyWtCwg7J2Y7YOc7Ja0IOuTsSkgNeqwgOyngOulvCDstpTsspztlbQg7KO87Ja07JW8IO2VqeuLiOuLpC5cblxuW+ygiOuMgCDqt5zsuZldIOuwmOuTnOyLnCDrtoDqsIAg7ISk66qFIOyXhuydtCDsiJzsiJjtlZwgSlNPTiDrsLDsl7QoW10pIO2YleyLneycvOuhnOunjCDstpzroKXtlZjshLjsmpQuIOuniO2BrOuLpOyatChcYFxgXGBqc29uIOuTsSnrj4Qg7Y+s7ZWo7ZWY7KeAIOuniOyEuOyalC5gOwpjb25zdCB1c2VyUHJvbXB0ID0gYOyWtOumsOydtOqwgCDsk7Qg66y47J6lOiDruYTqsIAg64K066aw64ukXG7snqXrqbTsnZgg64qQ64KMOiDrrLTshJzsmrRcblxuW+ykkeyalCDstpTsspwg6rec7LmZXVxuMS4g7JyEIOusuOyepeydmCDrrLjrp6XsnYQg7KeE7KecIOyCrOuejOyymOufvCDsmYTrsr3tnogg7J207ZW07ZWY6rOgLCDsnbQg66y47J6l7JeQIOyImOyLneyWtOuhnCDrk6TslrTqsJTsnYQg65WMIOqwgOyepSDsnpDsl7DsiqTrn6zsmrQg64uo7Ja066W8IOqzoOultOyEuOyalC5cbjIuIOucu+2SgOydtOuKlCDsmIjsi5zrgpgg6rCQ7KCVIOusmOyCrCDsl4bsnbQg7IKs7KCE7KCBIOydmOuvuOunjCB+65y77ZW07JqUIO2YleyLneycvOuhnCDsnpHshLHtlZjshLjsmpQuXG5cbuuwmOuTnOyLnCDslYTrnpggSlNPTiDtmJXtg5zsnZgg67Cw7Je0IOuNsOydtO2EsOunjCDstpzroKXtlZjshLjsmpQuXG5bXG4gIHsgIndvcmQiOiAi64uo7Ja0IiwgIm1lYW5pbmciOiAi65y77ZKA7J20IiwgInNlbnNvcnlfdHlwZSI6ICLsi5zqsIEv7LKt6rCBL+y0ieqwgS/tm4TqsIEv66+46rCBIOykkSDtg50xIiB9XG5dYDsKCmZldGNoKCdodHRwczovL2FwaS51cHN0YWdlLmFpL3YxL2NoYXQvY29tcGxldGlvbnMnLCB7CiAgbWV0aG9kOiAnUE9TVCcsCiAgaGVhZGVyczogewogICAgJ0NvbnRlbnQtVHlwZSc6ICdhcHBsaWNhdGlvbi9qc29uJywKICAgICdBdXRob3JpemF0aW9uJzogYEJlYXJlciAke2FwaUtleX1gCiAgfSwKICBib2R5OiBKU09OLnN0cmluZ2lmeSh7CiAgICBtb2RlbDogJ3NvbGFyLW9wZW4yJywKICAgIG1lc3NhZ2VzOiBbCiAgICAgIHsgcm9sZTogJ3N5c3RlbScsIGNvbnRlbnQ6IHN5c3RlbVByb21wdCB9LAogICAgICB7IHJvbGU6ICd1c2VyJywgY29udGVudDogdXNlclByb21wdCB9CiAgICBdLAogICAgdGVtcGVyYXR1cmU6IDAuNywKICAgIHN0cmVhbTogZmFsc2UKICB9KQp9KQoudGhlbihyZXMgPT4gcmVzLmpzb24oKSkKLnRoZW4oZGF0YSA9PiBjb25zb2xlLmxvZyhKU09OLnN0cmluZ2lmeShkYXRhLmNob2ljZXNbMF0ubWVzc2FnZSwgbnVsbCwgMikpKQouY2F0Y2goY29uc29sZS5lcnJvcik7Cg=="}
+const fetch = require('node-fetch') || globalThis.fetch;
+
+const apiKey = 'up_Z2iYbYi1dbF93JNYv3pFJmexmxuZi';
+const systemPrompt = `당신은 초등학교 4학년 어린이들을 가르치는 다정하고 똑똑한 글쓰기 지도 선생님입니다. 아이들이 적은 문장의 내용과 상황을 분석하여, 가장 잘 어울리는 쉽고 예쁜 감각적 표현(의성어, 의태어 등) 5가지를 추천해 주어야 합니다.\n\n[절대 규칙] 반드시 부가 설명 없이 순수한 JSON 배열([]) 형식으로만 출력하세요. 마크다운(\`\`\`json 등)도 포함하지 마세요.`;
+const userPrompt = `어린이가 쓴 문장: 비가 내린다\n장면의 느낌: 무서운\n\n[중요 추천 규칙]\n1. 위 문장의 문맥을 진짜 사람처럼 완벽히 이해하고, 이 문장에 수식어로 들어갔을 때 가장 자연스러운 단어를 고르세요.\n2. 뜻풀이는 예시나 감정 묘사 없이 사전적 의미만 ~뜻해요 형식으로 작성하세요.\n\n반드시 아래 JSON 형태의 배열 데이터만 출력하세요.\n[\n  { "word": "단어", "meaning": "뜻풀이", "sensory_type": "시각/청각/촉각/후각/미각 중 택1" }\n]`;
+
+fetch('https://api.upstage.ai/v1/chat/completions', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${apiKey}`
+  },
+  body: JSON.stringify({
+    model: 'solar-open2',
+    messages: [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userPrompt }
+    ],
+    temperature: 0.7,
+    stream: false
+  })
+})
+.then(res => res.json())
+.then(data => console.log(JSON.stringify(data.choices[0].message, null, 2)))
+.catch(console.error);
