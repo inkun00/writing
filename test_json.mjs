@@ -7,5 +7,5 @@ const user = `문장:"엄마가 소리친다" 느낌:"화가 난"
 fetch('https://api.upstage.ai/v1/chat/completions', {
   method:'POST',
   headers:{'Content-Type':'application/json','Authorization': 'Bearer ' + apiKey},
-  body:JSON.stringify({model:'solar-pro3',messages:[{role:'system',content:sys},{role:'user',content:user}]})
+  body:JSON.stringify({model:'solar-pro4',messages:[{role:'system',content:sys},{role:'user',content:user}]})
 }).then(r=>r.json()).then(d=>console.log(d.choices[0].message.content)).catch(console.error);

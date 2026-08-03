@@ -11,7 +11,7 @@ fetch('https://api.upstage.ai/v1/chat/completions', {
     'Authorization': `Bearer ${apiKey}`
   },
   body: JSON.stringify({
-    model: 'solar-open2',
+    model: 'solar-pro4',
     messages: [
       { role: 'system', content: systemPrompt },
       { role: 'user', content: userPrompt }

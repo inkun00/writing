@@ -84,7 +84,7 @@ export default function App() {
       (isJsonMode ? "\n\n[절대 규칙] 인사말, 부가 설명, 마크다운(```) 등은 절대 쓰지 마세요. 무조건 순수 JSON 배열([])로만 출력하세요." : "");
 
     const payload = {
-      model: "solar-pro3",
+      model: "solar-pro4",
       messages: [
         { role: "system", content: finalSystemPrompt },
         { role: "user", content: prompt }
