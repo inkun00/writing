@@ -47,6 +47,7 @@ const MOOD_PRESETS = [
 export default function App() {
   const [cumulativeText, setCumulativeText] = useState(() => localStorage.getItem('child_sensory_story_v3') || '');
   
+  const [classroomCode, setClassroomCode] = useState('');
   const [currentInput, setCurrentInput] = useState('');
   const [moodInput, setMoodInput] = useState('신나고 밝은');
   
@@ -74,40 +75,18 @@ export default function App() {
     }, 3000);
   };
 
-  // Upstage Solar API 연동 로직
-  const callUpstageAPI = async (prompt, systemInstruction = '', isJsonMode = false) => {
-    const apiKey = "up_Z2iYbYi1dbF93JNYv3pFJmexmxuZi";
-    const apiUrl = `https://api.upstage.ai/v1/chat/completions`;
-    
-    // 토큰 최적화를 유지하되 JSON 출력 규칙은 엄격하게 지정
-    const finalSystemPrompt = systemInstruction + 
-      (isJsonMode ? "\n\n[절대 규칙] 인사말, 부가 설명, 마크다운(```) 등은 절대 쓰지 마세요. 무조건 순수 JSON 배열([])로만 출력하세요." : "");
-
-    const payload = {
-      model: "solar-pro4",
-      messages: [
-        { role: "system", content: finalSystemPrompt },
-        { role: "user", content: prompt }
-      ],
-      temperature: 0.7,
-      stream: false
-    };
-
-    const response = await fetch(apiUrl, {
+  // 수업 접속 코드는 이 탭의 메모리에만 두며, Upstage 키는 서버에서만 읽습니다.
+  const callSensory = async (data) => {
+    if (!classroomCode.trim()) return null;
+    const response = await fetch('/api/sensory', {
       method: 'POST',
-      headers: { 
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
-      },
-      body: JSON.stringify(payload)
+      headers: { 'Content-Type': 'application/json', 'X-Classroom-Code': classroomCode.trim() },
+      body: JSON.stringify(data),
     });
-
-    if (!response.ok) {
-      throw new Error(`HTTP Error Status: ${response.status}`);
-    }
-
-    const data = await response.json();
-    return data.choices[0].message.content;
+    if (!response.ok) throw new Error(String(response.status));
+    const result = await response.json();
+    if (typeof result.content !== 'string') throw new Error('invalid_response');
+    return result.content;
   };
 
   const handleRecommendExpressions = async () => {
@@ -123,23 +102,18 @@ export default function App() {
     setSelectedExpression(null);
     setGeneratedSentence('');
 
-    const systemPrompt = `초4 글쓰기 교사. 문장과 느낌을 살려줄 감각적 표현(의성어/의태어) 5개 추천.`;
-    const excludedString = recommendedWordsHistory.length > 0 ? recommendedWordsHistory.join(', ') : '없음';
-
-    const userPrompt = `문장:"${sentence}" 느낌:"${mood}"
-규칙: 1.반드시 소리나 모양을 나타내는 짧은 '의성어/의태어(부사)'만 고를 것. 서술어(예:호통치다)나 구절은 절대금지. 2.제외단어:[${excludedString}] 3.뜻풀이는 사전적의미만(~뜻해요).
-출력형식:[{"word":"단어(의성/의태어)","meaning":"뜻풀이","sensory_type":"시각/청각/촉각/후각/미각"}]`;
-
     try {
-      const responseText = await callUpstageAPI(userPrompt, systemPrompt, true);
-      
+      const responseText = await callSensory({
+        action: 'recommend', sentence, mood,
+        excluded: recommendedWordsHistory.filter(word => typeof word === 'string' && word.length <= 24),
+      });
+      if (!responseText) throw new Error('manual');
       const withoutThink = responseText.replace(/<think>[\s\S]*?<\/think>/gi, '');
       
       // AI가 대괄호([])를 빼먹고 객체({})만 나열하더라도 완벽히 찾아내는 강건한 추출 로직
       const objectMatches = withoutThink.match(/\{[^{}]+\}/g);
       
       if (!objectMatches || objectMatches.length === 0) {
-        console.error("AI 응답 원본:", responseText);
         throw new Error("JSON 추출 실패");
       }
 
@@ -157,7 +131,6 @@ export default function App() {
         throw new Error("포맷 에러");
       }
     } catch (err) {
-      console.error("AI 추천 에러:", err);
       
       // 에러 발생 시 최후의 폴백
       let filteredBackup = BACKUP_SENSORY_WORDS.filter(item => !recommendedWordsHistory.includes(item.word));
@@ -165,7 +138,8 @@ export default function App() {
       
       const fallbackList = [...filteredBackup].sort(() => 0.5 - Math.random()).slice(0, 5);
       setRecommendedExpressions(fallbackList);
-      showToast("네트워크 지연으로 기본 단어 카드를 준비했어요!", "info");
+      showToast(err.message === '401' ? "수업 코드를 확인해 주세요. 지금은 기본 단어를 보여 드려요."
+        : "기본 단어 카드를 골라 직접 문장을 고쳐 보세요.", "info");
     } finally {
       setIsProcessing(false);
     }
@@ -176,13 +150,11 @@ export default function App() {
     setIsProcessing(true);
     setGeneratedSentence('');
 
-    const systemPrompt = `어린이 문장에 감각적 단어를 자연스럽게 융합.`;
-    const userPrompt = `문장:"${currentInput.trim()}" 단어:"${wordObj.word}"
-규칙: 1.문장 뼈대 유지 2.자연스러운 위치에 삽입 3.형태 변형 허용 4.초4 수준 5.온점(.)으로 끝나는 단 한 문장만 출력(설명금지).`;
-
     try {
-      const finalSentence = await callUpstageAPI(userPrompt, systemPrompt, false);
-      
+      const finalSentence = await callSensory({
+        action: 'rewrite', sentence: currentInput.trim(), word: wordObj.word,
+      });
+      if (!finalSentence) throw new Error('manual');
       // 추론 모델(solar-open2)의 <think> 태그 제거
       const withoutThink = finalSentence.replace(/<think>[\s\S]*?<\/think>/gi, '');
       
@@ -193,11 +165,11 @@ export default function App() {
       setEditingGenerated(sanitized);
       showToast(`'${wordObj.word}' 단어를 가장 자연스러운 곳에 넣었어요!`);
     } catch (err) {
-      console.error("AI 문장 생성 에러:", err);
-      const fallback = `${currentInput.trim().replace(/\.$/, "")}는 길에 ${wordObj.word}한 느낌이 들었다.`;
-      setGeneratedSentence(fallback);
-      setEditingGenerated(fallback);
-      showToast("API 통신 실패로 기본 방식으로 문장을 조립했어요!", "info");
+      const original = currentInput.trim();
+      setGeneratedSentence(original);
+      setEditingGenerated(original);
+      showToast(err.message === '401' ? "수업 코드를 확인해 주세요. 지금은 원문을 직접 고칠 수 있어요."
+        : "원문을 그대로 두었어요. 고른 낱말을 직접 넣어 보세요!", "info");
     } finally {
       setIsProcessing(false);
     }
@@ -338,6 +310,16 @@ export default function App() {
         </section>
 
         <section className="bg-gradient-to-r from-indigo-900 to-purple-950 text-stone-100 rounded-2xl p-5 shadow-lg flex flex-col gap-4">
+          <details className="text-xs text-indigo-100">
+            <summary className="cursor-pointer">수업 코드로 AI 추천 사용하기 (선택)</summary>
+            <label className="mt-2 flex items-center gap-2">
+              수업 코드
+              <input type="password" autoComplete="off" spellCheck={false} maxLength={128}
+                value={classroomCode} onChange={(e) => setClassroomCode(e.target.value)}
+                className="rounded border border-indigo-300 px-2 py-1" />
+            </label>
+            <p className="mt-2">코드를 넣고 AI 추천이나 문장 수정을 누르면 입력한 문장을 Upstage에 보냅니다. 이름이나 개인정보는 넣지 마세요.</p>
+          </details>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-indigo-800 pb-2">
             <span className="text-[10px] text-indigo-200 font-semibold">표현 느낌 예시:</span>
             <div className="flex flex-wrap gap-1.5">
@@ -368,6 +350,7 @@ export default function App() {
               <div className="bg-indigo-950/70 rounded-xl p-1 border-2 border-indigo-800 focus-within:border-amber-300 transition-all">
                 <input 
                   type="text"
+                  maxLength={500}
                   value={currentInput}
                   onChange={(e) => setCurrentInput(e.target.value)}
                   placeholder="예: 비가 내린다 / 고양이가 잠을 잔다"
@@ -387,6 +370,7 @@ export default function App() {
               <div className="bg-indigo-950/70 rounded-xl p-1 border-2 border-indigo-800 focus-within:border-amber-300 transition-all">
                 <input 
                   type="text"
+                  maxLength={40}
                   value={moodInput}
                   onChange={(e) => setMoodInput(e.target.value)}
                   placeholder="예: 마법 같은"
